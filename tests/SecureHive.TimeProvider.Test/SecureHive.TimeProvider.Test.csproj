@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>SecureHive.TimeProvider.Test</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\SecureHive.TimeProvider\SecureHive.TimeProvider.csproj"/>
+  </ItemGroup>
+</Project>

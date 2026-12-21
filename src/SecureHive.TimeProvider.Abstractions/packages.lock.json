@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "dependencies": {
+    "net11.0": {
+      "TimeZoneConverter": {
+        "type": "Direct",
+        "requested": "[8.0.1, )",
+        "resolved": "8.0.1",
+        "contentHash": "d+svH8alqTWfqci5L/bWW9Tqx4JbkNUBPQotw+Z5SL8kXYiifYW0323KgFAct3BgHRHZCCPudeNYSLXQ9pfVew=="
+      }
+    }
+  }
+}

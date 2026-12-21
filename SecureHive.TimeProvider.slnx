@@ -31,8 +31,12 @@
   </Folder>
   <Folder Name="/src/">
     <File Path="src\Directory.Build.props" />
+    <Project Path="src/SecureHive.TimeProvider.Abstractions/SecureHive.TimeProvider.Abstractions.csproj" />
+    <Project Path="src/SecureHive.TimeProvider/SecureHive.TimeProvider.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <File Path="tests\Directory.Build.props" />
+    <Project Path="tests/SecureHive.TimeProvider.Abstractions.Test/SecureHive.TimeProvider.Abstractions.Test.csproj" />
+    <Project Path="tests/SecureHive.TimeProvider.Test/SecureHive.TimeProvider.Test.csproj" />
   </Folder>
 </Solution>

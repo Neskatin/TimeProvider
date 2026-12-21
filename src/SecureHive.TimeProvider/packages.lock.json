@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "dependencies": {
+    "net11.0": {
+      "securehive.timeprovider.abstractions": {
+        "type": "Project",
+        "dependencies": {
+          "TimeZoneConverter": "[8.0.1, )"
+        }
+      },
+      "TimeZoneConverter": {
+        "type": "CentralTransitive",
+        "requested": "[8.0.1, )",
+        "resolved": "8.0.1",
+        "contentHash": "d+svH8alqTWfqci5L/bWW9Tqx4JbkNUBPQotw+Z5SL8kXYiifYW0323KgFAct3BgHRHZCCPudeNYSLXQ9pfVew=="
+      }
+    }
+  }
+}
