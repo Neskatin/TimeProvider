@@ -7,9 +7,12 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-22
+
 ### Added
 
-- Migrated the `SecureHive.TimeProvider` and `SecureHive.TimeProvider.Abstractions` packages from Azure DevOps.
+- First GitHub Packages release of `SecureHive.TimeProvider` and `SecureHive.TimeProvider.Abstractions`, migrated from Azure DevOps. Both packages target .NET 11.
+- Configurable project time zone support for `TimeProvider`, dependency injection registration, and extensions for date and time conversion and working-day calculations.
 
 ### Fixed
 
@@ -18,3 +21,6 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 ### Removed
 
 - Removed the `TimeZoneConverter` dependency in favor of the built-in `TimeZoneInfo.FindSystemTimeZoneById` API.
+
+[Unreleased]: https://github.com/Neskatin/TimeProvider/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/Neskatin/TimeProvider/tree/v1.0.0
