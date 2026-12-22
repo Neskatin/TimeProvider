@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>
+      Core abstractions and extension methods for time zone-aware date and time handling in .NET applications. Contains the DateOnly, TimeOnly, DateTime, and DateTimeOffset extension methods, as well as the ProjectTimeZone configuration. This package provides the foundation for consistent time zone management without additional implementation details.
+    </Description>
+  </PropertyGroup>
+</Project>

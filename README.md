@@ -1,232 +1,151 @@
-# Blueprint.Dotnet
+# SecureHive.TimeProvider
 
-[![PR Validation](https://github.com/Neskatin/Blueprint.Dotnet/actions/workflows/pr.yml/badge.svg)](https://github.com/Neskatin/Blueprint.Dotnet/actions/workflows/pr.yml)
-[![Nightly](https://github.com/Neskatin/Blueprint.Dotnet/actions/workflows/nightly.yml/badge.svg)](https://github.com/Neskatin/Blueprint.Dotnet/actions/workflows/nightly.yml)
-[![Deployment](https://github.com/Neskatin/Blueprint.Dotnet/actions/workflows/deployment.yml/badge.svg)](https://github.com/Neskatin/Blueprint.Dotnet/actions/workflows/deployment.yml)
+[![PR Validation](https://github.com/Neskatin/TimeProvider/actions/workflows/pr.yml/badge.svg)](https://github.com/Neskatin/TimeProvider/actions/workflows/pr.yml)
+[![Nightly](https://github.com/Neskatin/TimeProvider/actions/workflows/nightly.yml/badge.svg)](https://github.com/Neskatin/TimeProvider/actions/workflows/nightly.yml)
+[![Deployment](https://github.com/Neskatin/TimeProvider/actions/workflows/deployment.yml/badge.svg)](https://github.com/Neskatin/TimeProvider/actions/workflows/deployment.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-Blueprint/Boilerplate for .NET projects.
+Time zone-aware TimeProvider and date and time extensions for .NET.
 
-<!-- blueprint:start -->
-## Using this template
+This repository produces two packages:
 
-This repository is a GitHub template. It gives a new .NET repository a ready-made
-build setup, CI/CD pipelines, dependency updates, license checks, and AI agent
-instructions, so you can start writing code right away.
+- `SecureHive.TimeProvider`: concrete `ProjectTimeProvider` implementation and dependency injection registration helpers.
+- `SecureHive.TimeProvider.Abstractions`: shared time zone configuration and extension methods for `TimeProvider`, `DateOnly`, `DateTime`, and `DateTimeOffset`.
 
-### What's included
+## Features
 
-| Area                 | What you get                                                                                                   |
-|----------------------|----------------------------------------------------------------------------------------------------------------|
-| Build                | .NET 11 SDK pinned in `global.json`, shared `Directory.Build.props`, nullable enabled, warnings as errors      |
-| Packages             | Central package management, transitive pinning, lock files (locked restore in CI)                              |
-| NuGet sources        | `NuGet.config` with nuget.org and GitHub Packages, scoped via package source mapping                           |
-| Tests                | xUnit v3 on Microsoft.Testing.Platform, code coverage and TRX reports preconfigured for everything in `tests/` |
-| Code style           | Extensive `.editorconfig`, enforced with `dotnet format`                                                       |
-| Versioning           | GitVersion (ContinuousDelivery) with `+semver:` commit message bumps                                           |
-| CI/CD                | PR validation, nightly validation with NuGet Audit, deployment to GitHub Packages with repository tags         |
-| Dependency updates   | Renovate configuration for NuGet packages, the .NET SDK, and .NET tools                                        |
-| License compliance   | `nuget-license` with an allow-list of licenses                                                                 |
-| AI agents            | `AGENTS.md` with coding, testing, and architecture rules, referenced by `CLAUDE.md` and `GEMINI.md`            |
-| Developer experience | `Makefile` with shortcuts, issue templates, PR template, changelog                                             |
+- Register a `System.TimeProvider` that uses a configured project time zone.
+- Use `Europe/Zurich` as the default project time zone.
+- Configure the project time zone by IANA or Windows time zone ID using the built-in .NET `TimeZoneInfo` API.
+- Convert `DateTime` and `DateTimeOffset` values to `DateOnly` or `TimeOnly`.
+- Convert `DateTimeOffset` values into the configured project time zone.
+- Work with weekdays, weekends, holidays, and working-day arithmetic for `DateOnly`, `DateTime`, and `DateTimeOffset`.
 
-### Create a new project
+## Installation
 
-1. Click **Use this template** on [GitHub](https://github.com/Neskatin/Blueprint.Dotnet) and create your repository.
-2. Clone the new repository and run the setup script from its root:
+Both packages target .NET 11.
 
-   ```bash
-   ./setup.sh
-   ```
-
-   The script asks for a few values and suggests defaults from the folder name,
-   the git remote, and `Directory.Build.props`. To run it without prompts:
-
-   ```bash
-   ./setup.sh --name My.Project --description "My project" --yes
-   ```
-
-   Run `./setup.sh --help` for all options. Execute the script, do not `source` it.
-
-3. Review the changes, then commit and push:
-
-   ```bash
-   git status && git diff
-   git add -A && git commit -m "Initialize My.Project from Blueprint.Dotnet" && git push
-   ```
-
-### What `setup.sh` does
-
-- Replaces the template name, repository URL, and description in all files
-- Renames `Blueprint.Dotnet.slnx` to `<ProjectName>.slnx`
-- Points the GitHub Packages NuGet source to the owner of your repository
-- Updates authors, company, and the license year
-- Enables the GitHub workflows (they are disabled in the template repository itself)
-- Removes this section from the README
-- Optionally, with the GitHub CLI (`gh`): creates the GitHub environment for
-  publishing and sets the default GitHub Actions token to read-only
-- Deletes itself (keep it with `--keep-script`)
-
-Requirements: `bash`, `perl`, and `git`. `gh` (authenticated) and `jq` are optional.
-
-### After setup
-
-- Install the [Mend Renovate GitHub App](https://github.com/apps/renovate) for your repository.
-- Add the Renovate secret `GITHUB_PACKAGES_TOKEN` (classic PAT with `read:packages`)
-  in the [Mend developer portal](https://developer.mend.io).
-- Protect `main` and require the **PR Validation** checks.
-- Add your first projects (see [Project structure](#project-structure)).
-<!-- blueprint:end -->
-
-## Prerequisites
-
-- [.NET SDK 11](https://dotnet.microsoft.com/download) (the exact version is pinned in `global.json`)
-- `make` (optional, for the shortcuts below)
-
-## Getting started
+Install the implementation package when you want dependency injection registration and `ProjectTimeProvider`:
 
 ```bash
-make restore   # restore local tools and NuGet packages
-make build     # build the solution
-make test      # run all tests
+dotnet add package SecureHive.TimeProvider
 ```
 
-Before you open a pull request, run all checks at once:
+Install only the abstractions package when you only need the shared configuration and extension methods:
 
 ```bash
-make check     # restore, build, test, lint, license
+dotnet add package SecureHive.TimeProvider.Abstractions
 ```
 
-### Make targets
+## Usage
 
-| Target          | Description                                                  |
-|-----------------|--------------------------------------------------------------|
-| `make help`     | List all targets                                             |
-| `make restore`  | Restore local dotnet tools and NuGet packages                |
-| `make build`    | Build the solution                                           |
-| `make test`     | Run all tests                                                |
-| `make coverage` | Run tests with code coverage and create an HTML report       |
-| `make format`   | Apply code formatting                                        |
-| `make lint`     | Check code formatting without changing files                 |
-| `make license`  | Check the licenses of all NuGet packages                     |
-| `make outdated` | List outdated NuGet packages                                 |
-| `make version`  | Show the version calculated by GitVersion                    |
-| `make clean`    | Remove build output and test results                         |
-| `make check`    | Run all pre-PR checks                                        |
+### Register a Project TimeProvider
 
-Use `CONFIGURATION=Release` to build in release mode, e.g. `make build CONFIGURATION=Release`.
+```csharp
+using Microsoft.Extensions.DependencyInjection;
+using SecureHive.TimeProvider;
 
-Without `make`, use the `dotnet` CLI directly:
+var services = new ServiceCollection();
 
-```bash
-dotnet tool restore
-dotnet build
-dotnet test
-dotnet format
+// Uses the default project time zone: Europe/Zurich
+services.AddProjectTimeProvider();
+
+// Uses a custom time zone ID
+services.AddProjectTimeProvider("America/New_York");
+
+// Uses a TimeZoneInfo instance
+services.AddProjectTimeProvider(TimeZoneInfo.Utc);
 ```
 
-### Private GitHub Packages
+Use the `TryAddProjectTimeProvider` overloads when your application should keep an existing `System.TimeProvider` registration:
 
-Packages matching `SecureHive.*` are restored from GitHub Packages. CI authenticates
-this source automatically. Locally, authenticate once with a personal access token
-with the `read:packages` scope:
-
-```bash
-dotnet nuget update source GitHub -u <github-user> -p <token> --store-password-in-clear-text
+```csharp
+services.TryAddProjectTimeProvider("UTC");
 ```
 
-On Windows, you can omit `--store-password-in-clear-text`.
+### Inject and Use TimeProvider
 
-## Project structure
+```csharp
+using SecureHive.TimeProvider.Abstractions;
 
-```text
-.
-├── src/                       # Application and library projects (packed as NuGet packages)
-├── tests/                     # Test projects (xUnit v3, Microsoft.Testing.Platform)
-├── .github/                   # Workflows, issue and pull request templates
-├── Directory.Build.props      # Shared build and package settings
-├── Directory.Packages.props   # Central package versions
-├── global.json                # Pinned .NET SDK and test runner
-├── GitVersion.yml             # Versioning configuration
-├── NuGet.config               # Package sources and source mapping
-├── renovate.json5             # Dependency update configuration
-└── AGENTS.md                  # Instructions for AI coding agents
+public sealed class BillingService(TimeProvider timeProvider)
+{
+    public DateOnly GetBillingDate()
+    {
+        return timeProvider.GetLocalDate();
+    }
+
+    public TimeOnly GetBillingTime()
+    {
+        return timeProvider.GetLocalTime();
+    }
+}
 ```
 
-Conventions:
+### Use the Static Project Provider
 
-- Put production projects in `src/` and test projects in `tests/`.
-- Name test projects `<Project>.Test` and `<Project>.IntegrationTest`. They get access
-  to `internal` members of `<Project>` automatically.
-- Projects in `tests/` reference xUnit, code coverage, and TRX reporting automatically.
-  Do not add these packages again.
-- Add package versions only to `Directory.Packages.props`, never to a project file.
-- Commit the `packages.lock.json` files. CI restores in locked mode and fails if
-  they are out of date.
+```csharp
+using SecureHive.TimeProvider;
 
-Example: add a library and its tests
-
-```bash
-dotnet new classlib -o src/My.Library
-dotnet new console -o tests/My.Library.Test
-dotnet sln add src/My.Library tests/My.Library.Test
-dotnet add tests/My.Library.Test reference src/My.Library
+TimeProvider provider = ProjectTimeProvider.Project;
+DateTimeOffset now = provider.GetLocalNow();
 ```
 
-## CI/CD
+### Configure the Project Time Zone
 
-All workflows use the reusable workflows from
-[Neskatin/Workflows](https://github.com/Neskatin/Workflows).
+```csharp
+using SecureHive.TimeProvider.Abstractions;
 
-| Workflow                                            | Trigger                                    | What it does                                                         |
-|-----------------------------------------------------|--------------------------------------------|----------------------------------------------------------------------|
-| [PR Validation](.github/workflows/pr.yml)           | Pull requests to `main`, manual            | Lint, test, build, and pack (no publishing)                          |
-| [Nightly](.github/workflows/nightly.yml)            | Daily at 02:00 UTC on `main`, manual       | Lint, test, build, and NuGet Audit (fails on high vulnerabilities)   |
-| [Deployment](.github/workflows/deployment.yml)      | Push to `main` with changes in `src/` etc. | Version, pack, publish to GitHub Packages, tag `v<version>` and `latest` |
+ProjectTimeZone.SetTimeZone("UTC");
+ProjectTimeZone.SetTimeZone(TimeZoneInfo.FindSystemTimeZoneById("Europe/London"));
 
-Publishing and tagging run in the GitHub Environment `Blueprint.Dotnet`. Add protection
-rules there if releases need an approval.
-
-## Versioning
-
-Versions are calculated by [GitVersion](https://gitversion.net) from git history and
-`v`-prefixed tags. By default, each release increments the patch version. To bump a
-different part, add one of these to a commit message (the
-[pull request template](.github/pull_request_template.md) has a block for it):
-
-```text
-+semver: major
-+semver: minor
-+semver: patch
+string configuredId = ProjectTimeZone.TimeZone;
+TimeZoneInfo configuredZone = ProjectTimeZone.TimeZoneInfo;
 ```
 
-Run `make version` to see the version for the current commit.
+`ProjectTimeZone.SetTimeZone(string)` accepts either IANA or Windows time zone IDs via `TimeZoneInfo.FindSystemTimeZoneById`. Converting between IANA and Windows IDs requires ICU (not available in invariant globalization mode). Invalid time zone IDs throw `ArgumentException`.
 
-## Dependency updates
+### Convert Date and Time Values
 
-[Renovate](https://docs.renovatebot.com) opens pull requests for NuGet packages, the
-.NET SDK in `global.json`, and the tools in `dotnet-tools.json` once a month. Minor
-and patch NuGet updates are grouped, major updates get their own pull request.
-Security updates ignore the schedule. Nothing is merged automatically.
+```csharp
+using SecureHive.TimeProvider.Abstractions;
 
-## License compliance
+DateTime dateTime = DateTime.Now;
+DateOnly date = dateTime.ToDateOnly();
+TimeOnly time = dateTime.ToTimeOnly();
 
-`make license` checks all direct and transitive packages against the allowed licenses
-in `nuget-allowed-types.json`. Run it whenever you add or update a package. Use the
-other `nuget-*.json` files to ignore packages or to fix packages with missing or
-wrong license information.
+DateTimeOffset dateTimeOffset = DateTimeOffset.UtcNow;
+DateOnly offsetDate = dateTimeOffset.ToDateOnly();
+TimeOnly offsetTime = dateTimeOffset.ToTimeOnly();
 
-## AI coding agents
+DateTimeOffset projectDateTime = dateTimeOffset.ToProjectTimeZone();
+DateOnly projectDate = dateTimeOffset.ToProjectDate();
+TimeOnly projectTime = dateTimeOffset.ToProjectTime();
+```
 
-`AGENTS.md` contains the rules for coding, testing, architecture, and pull requests.
-`CLAUDE.md` and `GEMINI.md` reference it, so all agents follow the same rules.
-Update `AGENTS.md` when your project's conventions change.
+### Work with Business Days
 
-## Contributing
+```csharp
+using SecureHive.TimeProvider.Abstractions;
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Record notable changes in
-[CHANGELOG.md](CHANGELOG.md).
+var date = new DateOnly(2026, 5, 8);
+var holidays = new HashSet<DateOnly>
+{
+    new(2026, 5, 14),
+};
 
-## License
+bool isWeekend = date.IsWeekend();
+bool isWeekday = date.IsWeekday();
+bool isHoliday = date.IsHoliday(holidays);
+bool isWorkingDay = date.IsWorkingDay(holidays);
 
-This project is licensed under the [MIT License](LICENSE).
+DateOnly nextWorkingDay = date.NextWorkingDay(holidays);
+DateOnly afterFiveWorkingDays = date.AddWorkingDays(5, holidays);
+DateOnly beforeTwoWorkingDays = date.RemoveWorkingDays(2, holidays);
+```
+
+The same working-day helpers are available for `DateTime` and `DateTimeOffset`.
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md) for version history.

@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>
+      Implementation of time zone-aware TimeProvider extensions for .NET applications. Builds on SecureHive.TimeProvider.Abstractions to provide concrete implementation of ProjectTimeProvider and dependency injection extensions. Simplifies configuring and using a consistent time zone across your application with minimal setup required.
+    </Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SecureHive.TimeProvider.Abstractions\SecureHive.TimeProvider.Abstractions.csproj"/>
+  </ItemGroup>
+</Project>
