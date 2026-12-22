@@ -21,6 +21,3 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 ### Removed
 
 - Removed the `TimeZoneConverter` dependency in favor of the built-in `TimeZoneInfo.FindSystemTimeZoneById` API.
-
-[Unreleased]: https://github.com/Neskatin/TimeProvider/compare/v1.0.0...HEAD
-[1.0.0]: https://github.com/Neskatin/TimeProvider/tree/v1.0.0
