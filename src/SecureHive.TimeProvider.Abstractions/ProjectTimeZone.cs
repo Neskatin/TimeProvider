@@ -1,5 +1,3 @@
-using TimeZoneConverter;
-
 namespace SecureHive.TimeProvider.Abstractions;
 
 /// <summary>
@@ -22,7 +20,7 @@ public static class ProjectTimeZone
     /// </remarks>
     public const string DefaultTimeZone = "Europe/Zurich";
 
-    private static TimeZoneInfo _timeZoneInfo = TZConvert.GetTimeZoneInfo(DefaultTimeZone);
+    private static TimeZoneInfo _timeZoneInfo = TimeZoneInfo.FindSystemTimeZoneById(DefaultTimeZone);
 
     /// <summary>
     /// Gets the identifier of the project's configured time zone.
@@ -51,7 +49,7 @@ public static class ProjectTimeZone
 
         try
         {
-            var timeZoneInfo = TZConvert.GetTimeZoneInfo(timeZone);
+            var timeZoneInfo = TimeZoneInfo.FindSystemTimeZoneById(timeZone);
             SetTimeZone(timeZoneInfo);
 
             return timeZoneInfo;

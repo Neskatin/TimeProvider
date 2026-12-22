@@ -16,7 +16,7 @@ This repository produces two packages:
 
 - Register a `System.TimeProvider` that uses a configured project time zone.
 - Use `Europe/Zurich` as the default project time zone.
-- Configure the project time zone by IANA or Windows time zone ID through `TimeZoneConverter`.
+- Configure the project time zone by IANA or Windows time zone ID using the built-in .NET `TimeZoneInfo` API.
 - Convert `DateTime` and `DateTimeOffset` values to `DateOnly` or `TimeOnly`.
 - Convert `DateTimeOffset` values into the configured project time zone.
 - Work with weekdays, weekends, holidays, and working-day arithmetic for `DateOnly`, `DateTime`, and `DateTimeOffset`.
@@ -103,7 +103,7 @@ string configuredId = ProjectTimeZone.TimeZone;
 TimeZoneInfo configuredZone = ProjectTimeZone.TimeZoneInfo;
 ```
 
-`ProjectTimeZone.SetTimeZone(string)` accepts either IANA or Windows time zone IDs supported by `TimeZoneConverter`. Invalid time zone IDs throw `ArgumentException`.
+`ProjectTimeZone.SetTimeZone(string)` accepts either IANA or Windows time zone IDs via `TimeZoneInfo.FindSystemTimeZoneById`. Converting between IANA and Windows IDs requires ICU (not available in invariant globalization mode). Invalid time zone IDs throw `ArgumentException`.
 
 ### Convert Date and Time Values
 

@@ -19,6 +19,5 @@
     <PackageVersion Include="xunit.v3.assert" Version="4.0.4"/>
     <PackageVersion Include="JetBrains.Annotations" Version="2026.2.0"/>
     <PackageVersion Include="Microsoft.Extensions.TimeProvider.Testing" Version="11.0.1"/>
-    <PackageVersion Include="TimeZoneConverter" Version="8.0.1"/>
   </ItemGroup>
 </Project>
