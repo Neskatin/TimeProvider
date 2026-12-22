@@ -78,10 +78,12 @@ public static class DateTimeOffsetExtensions
     /// <summary>
     /// Determines whether the specified date is a holiday.
     /// </summary>
+    /// <remarks>Only the calendar date is compared, each value in its own offset; the time of day is ignored.</remarks>
     /// <param name="date">The date to check.</param>
     /// <param name="holidays">Optional set of holiday dates to skip. If null, it returns false.</param>
     /// <returns>True if the date is a holiday; otherwise, false.</returns>
-    public static bool IsHoliday(this DateTimeOffset date, HashSet<DateTimeOffset>? holidays = null) => holidays?.Contains(date) ?? false;
+    public static bool IsHoliday(this DateTimeOffset date, HashSet<DateTimeOffset>? holidays = null) =>
+        holidays?.Any(holiday => holiday.Date == date.Date) ?? false;
 
     /// <summary>
     /// Determines whether the specified date is a working day (not a weekend or holiday).

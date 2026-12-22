@@ -16,7 +16,7 @@ public class ProjectTimeProviderTest
     }
 
     [Fact]
-    public void LocalTimeZone_ReturnsConfiguredTimeZone()
+    public void LocalTimeZone_WithCustomTimeZone_ReturnsConfiguredTimeZone()
     {
         // Act
         var result = _sut.LocalTimeZone;
@@ -26,7 +26,7 @@ public class ProjectTimeProviderTest
     }
 
     [Fact]
-    public void Project_ReturnsInstanceWithProjectTimeZone()
+    public void Project_WithDefaultTimeZone_ReturnsInstanceWithProjectTimeZone()
     {
         // Act
         var projectProvider = ProjectTimeProvider.Project;
@@ -38,7 +38,7 @@ public class ProjectTimeProviderTest
     }
 
     [Fact]
-    public void Project_ReturnsInstanceWithUpdatedProjectTimeZone()
+    public void Project_WithUpdatedTimeZone_ReturnsInstanceWithUpdatedProjectTimeZone()
     {
         try
         {
@@ -99,7 +99,7 @@ public class ProjectTimeProviderTest
     }
 
     [Fact]
-    public void GetLocalNow_ReturnsDateTimeOffsetInConfiguredTimeZone()
+    public void GetLocalNow_WithCustomTimeZone_ReturnsDateTimeOffsetInConfiguredTimeZone()
     {
         // Act
         var result = _sut.GetLocalNow();

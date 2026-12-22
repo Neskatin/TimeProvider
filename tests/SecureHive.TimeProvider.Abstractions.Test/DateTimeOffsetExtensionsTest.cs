@@ -201,6 +201,76 @@ public class DateTimeOffsetExtensionsTest
     }
 
     [Fact]
+    public void IsHoliday_HolidayAtDifferentTimeOfDay_ReturnsTrue()
+    {
+        // Arrange
+        var date = new DateTimeOffset(2026, 12, 25, 15, 0, 0, TimeSpan.FromHours(1));
+        var holidays = new HashSet<DateTimeOffset> { new(2026, 12, 25, 0, 0, 0, TimeSpan.FromHours(1)) }; // Friday
+
+        // Act
+        var result = date.IsHoliday(holidays);
+
+        // Assert
+        Assert.True(result);
+    }
+
+    [Fact]
+    public void IsHoliday_SameCalendarDateInDifferentOffset_ReturnsTrue()
+    {
+        // Arrange
+        var date = new DateTimeOffset(2026, 12, 25, 23, 30, 0, TimeSpan.Zero);
+        var holidays = new HashSet<DateTimeOffset> { new(2026, 12, 25, 0, 0, 0, TimeSpan.FromHours(1)) };
+
+        // Act
+        var result = date.IsHoliday(holidays);
+
+        // Assert
+        Assert.True(result);
+    }
+
+    [Fact]
+    public void NextWorkingDay_HolidayAtDifferentTimeOfDay_SkipsHoliday()
+    {
+        // Arrange
+        var date = new DateTimeOffset(2026, 12, 24, 15, 0, 0, TimeSpan.FromHours(1));
+        var holidays = new HashSet<DateTimeOffset> { new(2026, 12, 25, 0, 0, 0, TimeSpan.FromHours(1)) }; // Friday
+
+        // Act
+        var result = date.NextWorkingDay(holidays);
+
+        // Assert
+        Assert.Equal(new(2026, 12, 28, 15, 0, 0, TimeSpan.FromHours(1)), result);
+    }
+
+    [Fact]
+    public void AddWorkingDays_HolidayAtDifferentTimeOfDay_SkipsHoliday()
+    {
+        // Arrange
+        var date = new DateTimeOffset(2026, 12, 24, 15, 0, 0, TimeSpan.FromHours(1));
+        var holidays = new HashSet<DateTimeOffset> { new(2026, 12, 25, 0, 0, 0, TimeSpan.FromHours(1)) }; // Friday
+
+        // Act
+        var result = date.AddWorkingDays(1, holidays);
+
+        // Assert
+        Assert.Equal(new(2026, 12, 28, 15, 0, 0, TimeSpan.FromHours(1)), result);
+    }
+
+    [Fact]
+    public void RemoveWorkingDays_HolidayAtDifferentTimeOfDay_SkipsHoliday()
+    {
+        // Arrange
+        var date = new DateTimeOffset(2026, 12, 28, 15, 0, 0, TimeSpan.FromHours(1));
+        var holidays = new HashSet<DateTimeOffset> { new(2026, 12, 25, 0, 0, 0, TimeSpan.FromHours(1)) }; // Friday
+
+        // Act
+        var result = date.RemoveWorkingDays(1, holidays);
+
+        // Assert
+        Assert.Equal(new(2026, 12, 24, 15, 0, 0, TimeSpan.FromHours(1)), result);
+    }
+
+    [Fact]
     public void IsHoliday_DateNotInHolidaySet_ReturnsFalse()
     {
         // Arrange
