@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-27
+
+### Added
+
+- `SecureHive.TimeProvider` and `SecureHive.TimeProvider.Abstractions` are now marked as compatible with trimming and Native AOT.
+
 ## [1.0.0] - 2026-12-22
 
 ### Added
